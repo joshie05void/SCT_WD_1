@@ -3,231 +3,193 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Silly Story Generator</title>
+    <title>Football Stuff</title>
     <style>
-        /* --- Basic Setup --- */
         body {
-            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-            background-color: #f0f4f8;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
             margin: 0;
-            padding: 20px;
-            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            background: #333;
+            color: white;
         }
 
-        /* --- Main App Container --- */
-        .app-container {
-            background-color: #ffffff;
-            padding: 2rem 2.5rem;
-            border-radius: 16px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-            width: 100%;
-            max-width: 600px;
+        /* Fixed Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: blue;
+            padding: 15px;
+            z-index: 100;
+            transition: background-color 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: red;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Content */
+        section {
+            padding: 100px 20px 50px;
+            min-height: 80vh;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
             text-align: center;
         }
 
-        /* --- Header --- */
-        h1 {
-            color: #2c3e50;
-            margin-bottom: 1.5rem;
+        h2 {
             font-size: 2rem;
+            margin-bottom: 40px;
+            color: orange;
+            text-align: center;
         }
 
-        /* --- Controls Section --- */
-        .controls {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-
-        .input-group {
-            text-align: left;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: bold;
-            color: #34495e;
-        }
-
-        input[type="text"] {
-            width: 100%;
-            padding: 0.75rem;
-            border: 2px solid #bdc3c7;
-            border-radius: 8px;
-            font-size: 1rem;
-            box-sizing: border-box;
-            transition: border-color 0.3s;
-        }
-
-        input[type="text"]:focus {
-            outline: none;
-            border-color: #3498db;
-        }
-        
-        .radio-group label {
-            display: inline-block;
-            margin-right: 1rem;
-            font-weight: normal;
-        }
-
-        /* --- Generate Button --- */
-        .generate-btn {
-            background: linear-gradient(45deg, #3498db, #2980b9);
-            color: white;
-            border: none;
-            padding: 1rem 2rem;
-            border-radius: 8px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
-        }
-
-        .generate-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.5);
-        }
-
-        .generate-btn:active {
-            transform: translateY(0);
-        }
-
-        /* --- Story Output --- */
-        .story-output {
-            background-color: #ecf0f1;
-            padding: 1.5rem;
-            border-radius: 8px;
-            margin-top: 2rem;
-            text-align: left;
+        p {
+            font-size: 1.2rem;
             line-height: 1.6;
-            color: #34495e;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        /* Player Grid Styles */
+        .player-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .player-card {
+            background: #444;
+            border-radius: 10px;
+            text-align: center;
+            padding: 15px;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .player-card:hover {
+            transform: translateY(-5px);
+            background-color: #555;
+        }
+
+        .player-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            background-color: #666; /* Added a background for placeholder images */
+        }
+
+        .player-card h3 {
             font-size: 1.1rem;
-            /* Hide initially */
-            display: none; 
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .player-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+                align-items: center;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .player-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
+    <nav id="navbar">
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#players">Players</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+    </nav>
 
-    <div class="app-container">
-        <h1>Silly Story Generator</h1>
-        
-        <div class="controls">
-            <div class="input-group">
-                <label for="customname">Enter custom name:</label>
-                <input id="customname" type="text" placeholder="Bob">
+    <section id="home">
+        <h1>Welcome</h1>
+        <p>I like football. My favourite team is Manchester United. Scroll down to see my favourite players.</p>
+    </section>
+
+    <section id="players">
+        <h2>My Favourite Man Utd Players</h2>
+        <div class="player-grid">
+            <div class="player-card">
+                <h3>Bruno Fernandes</h3>
             </div>
-            <div class="input-group">
-                <label>Choose units:</label>
-                <div class="radio-group">
-                    <label for="us"><input id="us" type="radio" name="units" value="us" checked> US</label>
-                    <label for="uk"><input id="uk" type="radio" name="units" value="uk"> UK</label>
-                </div>
+            <div class="player-card">
+                <h3>Marcus Rashford</h3>
+            </div>
+            <div class="player-card">
+                <h3>Lisandro Martínez</h3>
+            </div>
+            <div class="player-card">
+                <h3>Casemiro</h3>
+            </div>
+            <div class="player-card">
+                <h3>Joshua Zirkzee</h3>
+            </div>
+            <div class="player-card">
+                <h3>Leny Yoro</h3>
+            </div>
+             <div class="player-card">
+                <h3>Bryan Mbeumo</h3>
+            </div>
+             <div class="player-card">
+                <h3>Kobbie Mainoo</h3>
             </div>
         </div>
+    </section>
 
-        <button class="generate-btn">Generate random story</button>
-
-        <p class="story-output"></p>
-    </div>
+    <section id="about">
+        <h2>About This Page</h2>
+        <p>This is task 1 submission of web development- skillcraft.</p>
+    </section>
 
     <script>
-        // 1. VARIABLE AND CONSTANT DECLARATIONS
-
-        // Get references to the HTML elements we'll need to interact with
-        const customName = document.getElementById('customname');
-        const randomize = document.querySelector('.generate-btn');
-        const storyOutput = document.querySelector('.story-output');
-
-        // 2. FUNCTIONS
-
-        /**
-         * Selects a random item from an array.
-         * @param {Array} array - The array to pick an item from.
-         * @returns {*} A random item from the array.
-         */
-        function randomValueFromArray(array) {
-            const random = Math.floor(Math.random() * array.length);
-            return array[random];
-        }
-
-        // 3. STORY DATA
-
-        // The main story template with placeholders to be replaced
-        const storyText = 'It was 94 fahrenheit outside, so :insertx: went for a walk. When they got to :inserty:, they stared in horror for a few moments, then :insertz:. Bob saw the whole thing, but was not surprised — :insertx: weighs 300 pounds, and it was a hot day.';
-
-        // Arrays of random strings to insert into the story
-        const insertX = [
-            'Willy the Goblin',
-            'Big Daddy',
-            'Father Christmas'
-        ];
-
-        const insertY = [
-            'the soup kitchen',
-            'Disneyland',
-            'the White House'
-        ];
-
-        const insertZ = [
-            'spontaneously combusted',
-            'melted into a puddle on the sidewalk',
-            'turned into a slug and crawled away'
-        ];
-
-        // 4. EVENT LISTENERS AND MAIN LOGIC
-
-        // Add a click event listener to the "Generate" button
-        randomize.addEventListener('click', result);
-
-        /**
-         * This function runs when the button is clicked. It generates and displays the story.
-         */
-        function result() {
-            // Create a new story string from the template
-            let newStory = storyText;
-
-            // Get random items from our data arrays
-            const xItem = randomValueFromArray(insertX);
-            const yItem = randomValueFromArray(insertY);
-            const zItem = randomValueFromArray(insertZ);
-
-            // Replace the placeholders in the new story with the random items
-            // Using replaceAll to catch multiple occurrences of the same placeholder
-            newStory = newStory.replaceAll(':insertx:', xItem);
-            newStory = newStory.replaceAll(':inserty:', yItem);
-            newStory = newStory.replaceAll(':insertz:', zItem);
-
-            // Check if a custom name has been entered, if so, replace "Bob"
-            if (customName.value !== '') {
-                const name = customName.value;
-                newStory = newStory.replaceAll('Bob', name);
+        // Change nav color on scroll
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
             }
-
-            // Check if the "UK" radio button is selected for unit conversion
-            if (document.getElementById("uk").checked) {
-                // Convert weight: 300 pounds to stones (1 pound = 0.0714286 stones)
-                const weight = Math.round(300 * 0.0714286) + ' stone';
-                // Convert temperature: 94 Fahrenheit to Celsius ((F - 32) * 5/9)
-                const temperature = Math.round((94 - 32) * 5 / 9) + ' centigrade';
-                
-                // Replace the US units with the calculated UK units
-                newStory = newStory.replace('300 pounds', weight);
-                newStory = newStory.replace('94 fahrenheit', temperature);
-            }
-
-            // Update the story paragraph with the generated story
-            storyOutput.textContent = newStory;
-            // Make the story paragraph visible
-            storyOutput.style.display = 'block';
-        }
+        });
     </script>
 </body>
 </html>
